@@ -1,0 +1,49 @@
+---
+alwaysApply: true
+---
+
+# Diretriz de organização de scripts e estilos
+
+**Objetivo:** manter dependências globais centralizadas e isolar o JavaScript por rota.
+
+---
+
+## Regras gerais
+
+- ** Nunca** escreva JavaScript e Css embutido dntro de arquivos Html; todos teve ter seus arquivos proprios.
+- **Toda** nova bibliotc ou referencia (JAvaScript/Css) deve ser adiconada **apenas** em `inces.html`
+
+-CSS no `<head>`
+-JS antes de `</body>`
+
+- O JavaScript **customizado** de cada rota deve ficar em um arquivo proprio de `.js/` , seguindo a convenção: `Js/<nome-da-rota>.js`.
+
+---
+
+## Carregamento do JS portora (sem código)
+
+- No `foutes.js`, localize **a rota ativa** (a que esta endo amnipulado no momento)
+=No evento de **inicialização da página** dessa rota (use `page:init` em versões novas do Framework7 ou `onPageInit` em versós antigas), **carregue dinamicamente** o arquivo `Js/<rota>.js`.
+-Garanta que **cada arquivode rota seja crregado apenas umna vez por sessão** para evitar duplicação de listeners/handlers.
+
+---
+ Ctrl+L to chat, Crtl+K to generate
+---
+
+## Convenções para `js/<rota>.js` (sem código)
+
+- Não declarar dependencias globais (devem vir de `index.html`).
+- Encapsular a lógica para evitar vazamento de escopo.
+- Registrar eventos e funções **somente** relacionados áquela rota.
+- Ao sair da rota, **opcionalmente** remover listeners/intervalos/observers, se aplicável.
+
+---
+
+## Critério de aceitação
+
+- [] `ìndex.html` é o **único** arquivo com imports de bibliotecas externas (JS/CSS).
+- []  Zero `<script>` inline em qulquer página de rota.
+- []  Para a rota atual existe um `js/<rota>.js` carregado no evento de inicialização da página.
+- []  O script da rota carrega **no máximo uma vez** por sesão.
+- []  A lógica de `js/<rota>.js` está encapsulada e não polui o scopo clobal.
+

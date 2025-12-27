@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- Required meta tags-->
+    <meta charset="utf-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <!-- Color theme for statusbar (Android only) -->
+    <meta name="theme-color" content="#2196f3">
+    <!-- Your app title -->
+    <title>Cotação de Supermercados</title>
+    <!-- Path to Framework7 Library Bundle CSS -->
+    <link rel="stylesheet" href="lib/framework7-bundle.min.css">
+    <!-- CSS PERSONALIZADO PARA MENU-->
+    <link rel="stylesheet" href="css/personalizado.css">
+    <!--Ícones Material Design-->
+    <link rel="stylesheet" href="css/materialdesignicons.min.css">
+    <!-- Fonte Lobster para todas as páginas -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&display=swap">
+    <!-- CSS da página index -->
+    <link rel="stylesheet" href="css/index.css">
+    <!-- CSS da página cadmercado -->
+    <link rel="stylesheet" href="css/cadmercado.css">
+    <!-- CSS da página listcompras -->
+    <link rel="stylesheet" href="css/listcompras.css">
+    <!-- CSS da página listcompras2 -->
+    <link rel="stylesheet" href="css/listcompras2.css">
+    <!-- CSS da página listcompras3 -->
+    <link rel="stylesheet" href="css/listcompras3.css">
+    <!-- CSS da página cotfinal -->
+    <link rel="stylesheet" href="css/cotfinal.css">
+</head>
+
+<body>
+    <!-- App root element -->
+    <div id="app">
+        <!-- Your main view, should have "view-main" class -->
+        <div class="view view-main">
+            <!-- Página de Login -->
+            <div class="page" data-name="index">
+                <div class="login-container">
+                    <!-- Logo Section -->
+                    <div class="logo-section">
+                        <img src="img/logo.png" alt="Logo" class="logo-image">
+                    </div>
+
+                    <!-- Title -->
+                    <h1 class="page-title">Cotação de Supermercados</h1>
+
+                    <!-- Form Section -->
+                    <div class="form-section">
+                        <div class="input-group-nei">
+                            <div class="nei-input-wrapper">
+                                <input type="text" id="nei-input" class="form-input nei-input-text" placeholder="Digite seu nome">
+                                <i class="mdi mdi-account nei-icon"></i>
+                            </div>
+                        </div>
+                        <div class="input-group-date">
+                            <div class="date-input-wrapper">
+                                <input type="date" id="date-input" class="form-input date-input" placeholder="Data da cotação" required>
+                                <i class="mdi mdi-calendar date-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons Section -->
+                    <div class="buttons-section">
+                        <button class="action-button" id="btn-cadastrar">Cadastrar Mercados</button>
+                        <div class="entrar-button-wrapper">
+                            <button class="action-button" id="btn-entrar">
+                                Entrar
+                                <i class="mdi mdi-chevron-down entrar-arrow" id="entrar-arrow"></i>
+                            </button>
+                            <div class="mercados-dropdown" id="mercados-dropdown">
+                                <div class="dropdown-item" data-mercado="1">Mercado 1</div>
+                                <div class="dropdown-item" data-mercado="2">Mercado 2</div>
+                                <div class="dropdown-item" data-mercado="3">Mercado 3</div>
+                            </div>
+                        </div>
+                        <button class="action-button" id="btn-resultado">Resultado da Cotação</button>
+                        <button class="action-button" id="btn-limpar">Limpar Dados</button>
+                        <div class="sair-button-wrapper">
+                            <button class="action-button btn-sair" id="btn-sair">Sair</button>
+                            <img src="img/Sair-do-Mercado.png" alt="Sair do Mercado" class="sair-mercado-image">
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="footer">
+                        <p>App Criado por Nei o Bom em 20/02/2024.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Path to Framework7 Library Bundle JS-->
+    <script type="text/javascript" src="lib/framework7-bundle.min.js"></script>
+    <!-- jQuery -->
+    <script type="text/javascript" src="lib/jquery-3.7.0.min.js"></script>
+    <!-- Roteamento do app-->
+    <script type="text/javascript" src="js/routes.js"></script>
+    <script src="cordova.js"></script>
+</body>
+
+</html>

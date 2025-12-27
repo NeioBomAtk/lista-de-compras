@@ -1,0 +1,627 @@
+/* Importar fonte Gabriola */
+@import url('https://fonts.googleapis.com/css2?family=Gabriola&display=swap');
+
+/* Variáveis de cores */
+:root {
+    --verde-escuro: #0d3b0d;
+    --azul-escuro: #1a237e;
+    --branco: #ffffff;
+    --amarelo: #ffd700;
+    --vermelho: #dc143c;
+}
+
+/* Reset e configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'lobster', cursive;
+    overflow-x: hidden;
+}
+
+/* Container principal */
+.login-container {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+    padding-bottom: 80px;
+    background-image: url('../img/imagendapg01.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Overlay para melhorar legibilidade */
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.3);
+    z-index: 0;
+}
+
+.login-container > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Garantir que os inputs fiquem acima do overlay */
+.form-section {
+    z-index: 2;
+}
+
+.form-input {
+    position: relative;
+    z-index: 3;
+}
+
+/* Logo Section */
+.logo-section {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-image {
+    max-width: 150px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Page Title */
+.page-title {
+    color: var(--verde-escuro);
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    margin: 10px 0 20px 0;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+/* Form Section */
+.form-section {
+    width: 100%;
+    max-width: 280px;
+    margin-bottom: 30px;
+}
+
+.input-group-nei {
+    font-family: 'gabriola', cursive;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nei-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.nei-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 26px;
+    color: var(--verde-escuro);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.input-group-date {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.date-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.date-icon {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    color: var(--verde-escuro);
+    pointer-events: none;
+    z-index: 6;
+    background: transparent;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.input-label-above {
+    color: #000000;
+    font-size: 26px;
+    font-weight: bold;
+    font-family: 'Lobster', cursive;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.input-label-above i {
+    font-size: 28px;
+    color: var(--verde-escuro);
+}
+
+.form-input {
+    width: 100%;
+    padding: 18px 20px;
+    border-radius: 12px;
+    border: 4px solid var(--verde-escuro) !important;
+    font-family: 'Lobster', cursive;
+    font-size: 24px;
+    font-weight: bold;
+    background: #ffffff !important;
+    color: #000000 !important;
+    outline: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.form-input::placeholder {
+    color: #999999;
+    font-weight: normal;
+    font-size: 24px;
+}
+
+/* Input NEI - texto do nome com tamanho maior */
+.nei-input-text {
+    border: 4px solid var(--verde-escuro) !important;
+    font-size: 28px !important;
+    padding: 18px 50px 18px 20px;
+    color: #000000 !important;
+    font-weight: bold !important;
+    background: #ffffff !important;
+    border-radius: 12px;
+    line-height: 1.5;
+}
+
+.nei-input-text:focus {
+    border-color: var(--verde-escuro) !important;
+    box-shadow: 0 0 12px rgba(0, 100, 0, 0.6);
+    transform: translateY(-2px);
+    background: #ffffff !important;
+    font-size: 28px !important;
+}
+
+.nei-input-text::selection {
+    background: var(--verde-escuro);
+    color: #ffffff;
+}
+
+/* Forçar tamanho do texto digitado */
+#nei-input {
+    font-size: 28px !important;
+    font-weight: bold !important;
+    color: #000000 !important;
+}
+
+/* Input Data - formatação padrão */
+.date-input {
+    border: 4px solid var(--verde-escuro) !important;
+    font-size: 24px;
+    padding: 18px 60px 18px 20px;
+    color: #000000 !important;
+    font-weight: bold;
+    background: #ffffff !important;
+    border-radius: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.date-input:focus {
+    border-color: var(--verde-escuro) !important;
+    box-shadow: 0 0 12px rgba(0, 100, 0, 0.6);
+    transform: translateY(-2px);
+    background: #ffffff !important;
+}
+
+.date-input::selection {
+    background: var(--verde-escuro);
+    color: #ffffff;
+}
+
+/* Estilos específicos para input de data */
+#date-input {
+    cursor: pointer;
+}
+
+.date-input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 11;
+}
+
+/* Buttons Section */
+.buttons-section {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.buttons-section > .sair-button-wrapper {
+    margin-top: 0;
+}
+
+.action-button {
+    width: 100%;
+    padding: 10px 20px;
+    background: var(--verde-escuro);
+    color: var(--branco);
+    border: 2px solid var(--branco);
+    border-radius: 8px;
+    font-family: 'Gabriola', cursive;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.action-button:hover {
+    background: #005200;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.action-button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Botão Entrar com dropdown */
+.entrar-button-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#btn-entrar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+}
+
+.entrar-arrow {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.entrar-arrow.rotated {
+    transform: rotate(180deg);
+}
+
+.mercados-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--branco);
+    border: 3px solid var(--verde-escuro);
+    border-radius: 12px;
+    margin-top: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    display: none;
+    overflow: hidden;
+}
+
+.mercados-dropdown.show {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-item {
+    padding: 14px 20px;
+    font-family: 'gabriola', cursive;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--verde-escuro);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid rgba(13, 59, 13, 0.1);
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(13, 59, 13, 0.1);
+}
+
+.dropdown-item:active {
+    background-color: rgba(13, 59, 13, 0.2);
+}
+
+/* Botão Sair com imagem */
+.sair-button-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.btn-sair {
+    width: 50% !important;
+    margin: 0;
+}
+
+.sair-mercado-image {
+    max-width: 80px;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Footer */
+.footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--verde-escuro);
+    color: var(--branco);
+    padding: 8px 20px;
+    text-align: center;
+    font-size: 18px;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.footer p {
+    margin: 0;
+    font-family: 'lobster', cursive;
+}
+
+/* Estilo padrão para diálogos Framework7 */
+.dialog-backdrop,
+.dialog-backdrop-in {
+    z-index: 999999 !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.dialog,
+.dialog-in {
+    z-index: 9999999 !important;
+    position: fixed !important;
+    pointer-events: auto !important;
+}
+
+.dialog {
+    background: #ffffff !important;
+    border-radius: 18px !important;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25) !important;
+    overflow: hidden !important;
+    border: 2px solid var(--verde-escuro) !important;
+    pointer-events: auto !important;
+}
+
+.dialog-inner {
+    padding: 22px 22px 12px 22px !important;
+    position: relative !important;
+    z-index: 9999999 !important;
+    pointer-events: auto !important;
+}
+
+.dialog-title {
+    font-family: 'Lobster', cursive !important;
+    font-size: 22px !important;
+    font-weight: bold !important;
+    color: #1f1f1f !important;
+    text-align: center !important;
+    margin-bottom: 6px !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    position: relative !important;
+    z-index: 9999999 !important;
+    pointer-events: auto !important;
+}
+
+.dialog-text {
+    font-family: 'Lobster', cursive !important;
+    font-size: 20px !important;
+    color: #1f1f1f !important;
+    text-align: center !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    padding: 0 4px 10px 4px !important;
+    position: relative !important;
+    z-index: 9999999 !important;
+    pointer-events: auto !important;
+}
+
+.dialog-buttons {
+    background: transparent !important;
+    border-top: none !important;
+    padding: 6px 18px 16px 18px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    z-index: 9999999 !important;
+    pointer-events: auto !important;
+}
+
+.dialog-button {
+    background: var(--verde-escuro) !important;
+    color: #ffffff !important;
+    font-family: 'Lobster', cursive !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+    padding: 9px 6px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    transition: transform 0.2s ease, background 0.2s ease !important;
+    flex: 1 1 calc(50% - 12px) !important;
+    max-width: calc(50% - 12px) !important;
+    min-width: calc(50% - 12px) !important;
+    min-height: 42px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    z-index: 99999999 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    touch-action: manipulation !important;
+}
+
+.dialog-button:hover {
+    background: #005000 !important;
+}
+
+.dialog-button:active {
+    transform: scale(0.97) !important;
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .logo-section {
+        margin-top: 15px;
+        margin-bottom: 8px;
+    }
+
+    .logo-image {
+        max-width: 120px;
+    }
+
+    .page-title {
+        font-size: 26px;
+        margin: 8px 0 15px 0;
+    }
+
+    .form-section {
+        margin-bottom: 20px;
+    }
+
+    .buttons-section {
+        margin-bottom: 15px;
+    }
+
+    .action-button {
+        font-size: 20px;
+        padding: 8px 15px;
+    }
+
+    .entrar-arrow {
+        font-size: 18px;
+    }
+
+    .dropdown-item {
+        padding: 12px 18px;
+        font-size: 20px;
+    }
+
+    .sair-mercado-image {
+        max-width: 60px;
+    }
+
+    .login-container {
+        padding-bottom: 70px;
+    }
+
+    .footer {
+        padding: 6px 15px;
+        font-size: 16px;
+        position: fixed;
+        bottom: 0;
+    }
+
+    /* Diálogos responsivos */
+    .dialog {
+        width: 90% !important;
+        max-width: 320px !important;
+        margin: 0 auto !important;
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        -webkit-transform: translate(-50%, -50%) !important;
+    }
+
+    .dialog-inner {
+        padding: 18px 16px 10px 16px !important;
+    }
+
+    .dialog-title {
+        font-size: 20px !important;
+    }
+
+    .dialog-text {
+        font-size: 18px !important;
+        padding: 0 4px 8px 4px !important;
+    }
+
+    .dialog-buttons {
+        padding: 4px 12px 14px 12px !important;
+        gap: 8px !important;
+    }
+
+    .dialog-button {
+        font-size: 17px !important;
+        min-height: 40px !important;
+        flex: 1 1 calc(50% - 10px) !important;
+        max-width: calc(50% - 10px) !important;
+        min-width: calc(50% - 10px) !important;
+    }
+}

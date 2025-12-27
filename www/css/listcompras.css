@@ -1,0 +1,474 @@
+/* Página Lista de Compras (Mercado 1) */
+
+/* Variáveis de cores específicas da tela */
+:root {
+    /* usar o mesmo verde escuro do rodapé para toda a tela */
+    --lc-verde-escuro: #006400;
+    --lc-verde-barra: #006400;
+    --lc-verde-botao: #006400;
+    --lc-branco: #ffffff;
+    --lc-amarelo: #ffd700;
+}
+
+/* Escopo apenas para a página listcompras */
+.page[data-name="listcompras"] {
+    font-family: 'Lobster', cursive;
+}
+
+.page[data-name="listcompras"] * {
+    box-sizing: border-box;
+}
+
+/* Container principal */
+.page[data-name="listcompras"] .listcompras-container {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    /* espaço extra embaixo para não esconder conteúdo atrás dos botões, tarja de total e rodapé */
+    padding: 8px 8px 160px 8px;
+    background-image: url('../img/imagendapg03.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Overlay para melhorar a leitura */
+.page[data-name="listcompras"] .listcompras-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.25);
+    z-index: 0;
+}
+
+.page[data-name="listcompras"] .listcompras-container > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Linha com logo + tarja título */
+.page[data-name="listcompras"] .lc-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    gap: 4px;
+}
+
+.page[data-name="listcompras"] .lc-logo-box {
+    width: 115px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page[data-name="listcompras"] .lc-logo-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Barra de título (tarja menor) */
+.page[data-name="listcompras"] .lc-header-bar {
+    flex: 1;
+    max-width: 230px;
+    background-color: var(--lc-verde-barra);
+    border-radius: 4px;
+    padding: 4px 10px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    border: 2px solid #ffffff;
+}
+
+.page[data-name="listcompras"] .lc-header-title {
+    color: var(--lc-branco);
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* Faixa do Mercado */
+.page[data-name="listcompras"] .lc-mercado-bar {
+    display: flex;
+    align-items: stretch;
+    margin-bottom: 6px;
+}
+
+.page[data-name="listcompras"] .lc-mercado-nome {
+    flex: 1;
+    background-color: var(--lc-verde-barra);
+    color: var(--lc-branco);
+    padding: 4px 10px;
+    border-radius: 4px 0 0 4px;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    border: 2px solid #ffffff;
+    border-right-width: 1px;
+}
+
+.page[data-name="listcompras"] .lc-mercado-numero {
+    width: 40px;
+    background-color: var(--lc-verde-escuro);
+    color: var(--lc-branco);
+    padding: 4px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+    border-left-width: 1px;
+}
+
+/* Faixa de busca */
+.page[data-name="listcompras"] .lc-busca-bar {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    margin-bottom: 6px;
+}
+
+.page[data-name="listcompras"] .lc-busca-input {
+    flex: 1;
+    padding: 6px 65px 6px 10px;
+    border-radius: 4px;
+    border: 2px solid var(--lc-verde-escuro);
+    font-family: 'Lobster', cursive;
+    font-size: 16px;
+    outline: none;
+    background-color: var(--lc-branco);
+}
+
+.page[data-name="listcompras"] .lc-busca-input::placeholder {
+    color: #666666;
+}
+
+.page[data-name="listcompras"] .lc-busca-button {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    height: 68%;
+    padding: 0 10px;
+    min-width: 68px;
+    width: auto;
+    display: inline-block;
+    border-radius: 4px;
+    border: 2px solid #ffffff;
+    background-color: var(--lc-verde-botao);
+    color: var(--lc-branco);
+    font-family: 'Lobster', cursive;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.page[data-name="listcompras"] .lc-busca-button:active {
+    transform: translateY(-48%);
+}
+
+/* Cabeçalho da tabela */
+.page[data-name="listcompras"] .lc-tabela-header {
+    display: grid;
+    grid-template-columns: 3.6fr 0.9fr 1.1fr 1.6fr 0.6fr;
+    gap: 1px;
+    background-color: var(--lc-verde-escuro);
+    border-radius: 4px 4px 0 0;
+    overflow: hidden;
+    margin-bottom: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.page[data-name="listcompras"] .lc-tabela-header .lc-col {
+    padding: 4px 4px;
+    color: var(--lc-branco);
+    font-size: 14px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.page[data-name="listcompras"] .lc-col-nome {
+    text-align: left;
+    padding-left: 6px;
+}
+
+.page[data-name="listcompras"] .lc-col-qtd,
+.page[data-name="listcompras"] .lc-col-valor,
+.page[data-name="listcompras"] .lc-col-total,
+.page[data-name="listcompras"] .lc-col-excluir {
+    text-align: center;
+}
+
+/* Ajuste fino apenas do título "Qtd" para alinhar com sua coluna */
+.page[data-name="listcompras"] .lc-col-qtd {
+    transform: translateX(2px);
+}
+
+/* Corpo da tabela */
+.page[data-name="listcompras"] .lc-tabela-wrapper {
+    flex: 1 1 auto;
+    /* fundo totalmente transparente para deixar só o conteúdo visível */
+    background: transparent;
+    border-radius: 0 0 4px 4px;
+    /* padding extra embaixo para permitir que os últimos itens passem dos botões/teclado */
+    padding: 0 2px 220px 2px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    /* altura máxima relativa à tela; o conteúdo além disso fica rolável */
+    max-height: calc(100vh - 160px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.page[data-name="listcompras"] .lc-tabela-itens {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid var(--lc-verde-escuro);
+    border-top: none;
+    table-layout: fixed;
+}
+
+.page[data-name="listcompras"] .lc-tabela-itens td.col-nome {
+    width: 40%;
+}
+
+.page[data-name="listcompras"] .lc-tabela-itens td.col-qtd {
+    width: 13%;
+}
+
+.page[data-name="listcompras"] .lc-tabela-itens td.col-valor {
+    width: 17%;
+}
+
+.page[data-name="listcompras"] .lc-tabela-itens td.col-total {
+    width: 24%;
+}
+
+.page[data-name="listcompras"] .item-qtd,
+.page[data-name="listcompras"] .item-valor,
+.page[data-name="listcompras"] .total-input {
+    text-align: center;
+}
+
+.page[data-name="listcompras"] .lc-tabela-itens tbody tr.linha-item:nth-child(odd) {
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+.page[data-name="listcompras"] .lc-tabela-itens tbody tr.linha-item:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.page[data-name="listcompras"] .lc-tabela-itens td {
+    padding: 3px 3px;
+    border-bottom: 1px solid #cccccc;
+}
+
+.page[data-name="listcompras"] .input-celula {
+    width: 100%;
+    padding: 3px 4px;
+    border-radius: 3px;
+    border: 1px solid #999999;
+    font-family: 'Lobster', cursive;
+    font-size: 14px;
+    outline: none;
+}
+
+.page[data-name="listcompras"] .col-qtd,
+.page[data-name="listcompras"] .col-valor,
+.page[data-name="listcompras"] .col-total,
+.page[data-name="listcompras"] .col-excluir {
+    text-align: center;
+}
+
+.page[data-name="listcompras"] .item-total {
+    display: inline-block;
+    min-width: 60px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.page[data-name="listcompras"] .btn-excluir-item {
+    border: none;
+    background: transparent;
+    color: #ff0000;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page[data-name="listcompras"] .btn-excluir-item i {
+    font-size: 20px;
+}
+
+/* Destaque quando item é encontrado na busca */
+.page[data-name="listcompras"] .linha-item.item-encontrado {
+    animation: lc-piscar 0.9s ease-in-out 0s 2;
+    outline: 2px solid var(--lc-amarelo);
+}
+
+@keyframes lc-piscar {
+    0% { background-color: #fff7c2; }
+    50% { background-color: #ffe066; }
+    100% { background-color: #fff7c2; }
+}
+
+/* Botões principais */
+.page[data-name="listcompras"] .lc-buttons-section {
+    /* manter os botões sempre visíveis acima do rodapé */
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    /* distância padronizada em relação à tarja de total */
+    bottom: 80px; /* acima da tarja de total e do rodapé */
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 10;
+}
+
+.page[data-name="listcompras"] .lc-button {
+    width: 100%;
+    border-radius: 6px;
+    border: 2px solid #ffffff;
+    background-color: var(--lc-verde-botao);
+    color: var(--lc-branco);
+    font-family: 'Lobster', cursive;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+}
+
+.page[data-name="listcompras"] .lc-button:active {
+    transform: translateY(1px);
+}
+
+.page[data-name="listcompras"] .lc-buttons-bottom {
+    display: flex;
+    gap: 6px;
+}
+
+.page[data-name="listcompras"] .lc-button-secondary {
+    flex: 1;
+}
+
+/* Botão Voltar ao Início azul */
+.page[data-name="listcompras"] #btn-voltar-inicio {
+    background-color: #0050c8;
+}
+
+/* Botão Adicionar Item com layout igual à tarja do Mercado */
+.page[data-name="listcompras"] #btn-adicionar-item {
+    padding: 0;
+    border-radius: 4px;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+.page[data-name="listcompras"] #btn-adicionar-item .lc-add-label {
+    flex: 1;
+    padding: 4px 10px;
+    border-radius: 4px 0 0 4px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+}
+
+.page[data-name="listcompras"] #btn-adicionar-item .lc-item-counter {
+    width: 40px;
+    background-color: var(--lc-verde-escuro);
+    color: var(--lc-branco);
+    padding: 4px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid #ffffff;
+}
+
+/* Tarja de Valor Total */
+.page[data-name="listcompras"] .lc-total-bar {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    /* deixa a tarja mais fina e um pouco mais distante dos botões */
+    bottom: 40px; /* entre os botões e o rodapé */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* tarja mais fina possível mantendo boa legibilidade */
+    padding: 2px 10px;
+    background-color: var(--lc-verde-escuro);
+    color: var(--lc-branco);
+    border-radius: 6px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    z-index: 9;
+}
+
+.page[data-name="listcompras"] .lc-total-label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.page[data-name="listcompras"] .lc-total-value {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Rodapé */
+.page[data-name="listcompras"] .lc-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--lc-verde-escuro);
+    color: var(--lc-branco);
+    text-align: center;
+    padding: 6px 10px;
+    font-size: 14px;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.page[data-name="listcompras"] .lc-footer p {
+    margin: 0;
+    font-family: 'Lobster', cursive;
+}
+
+/* Responsividade básica para telas pequenas */
+@media (max-width: 480px) {
+    .page[data-name="listcompras"] .lc-header-title {
+        font-size: 20px;
+    }
+
+    .page[data-name="listcompras"] .lc-mercado-nome,
+    .page[data-name="listcompras"] .lc-mercado-numero {
+        font-size: 16px;
+    }
+
+    .page[data-name="listcompras"] .lc-tabela-header .lc-col {
+        font-size: 12px;
+    }
+
+    .page[data-name="listcompras"] .input-celula {
+        font-size: 13px;
+    }
+}
+
+

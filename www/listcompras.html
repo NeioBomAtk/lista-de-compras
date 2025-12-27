@@ -1,0 +1,78 @@
+<!-- Página Lista de Compras - Mercado 1 -->
+<div class="page" data-name="listcompras">
+    <div class="listcompras-container">
+
+        <!-- Barra de título com logo -->
+        <div class="lc-header-row">
+            <div class="lc-logo-box">
+                <img src="img/App-Mercados.png" alt="Logo" class="lc-logo-image">
+            </div>
+            <div class="lc-header-bar">
+                <span class="lc-header-title">Lista de Compras</span>
+            </div>
+        </div>
+
+        <!-- Faixa do Mercado -->
+        <div class="lc-mercado-bar">
+            <div class="lc-mercado-nome">
+                <span>Mercado 1</span>
+            </div>
+            <div class="lc-mercado-numero">
+                <span>1</span>
+            </div>
+        </div>
+
+        <!-- Faixa de busca -->
+        <div class="lc-busca-bar">
+            <input type="text" id="input-buscar-item" class="lc-busca-input" placeholder="Buscar Item">
+            <button type="button" id="btn-buscar-item" class="lc-busca-button">Buscar</button>
+        </div>
+
+        <!-- Cabeçalho da tabela -->
+        <div class="lc-tabela-header">
+            <div class="lc-col lc-col-nome">Nome do item</div>
+            <div class="lc-col lc-col-qtd">Qtd</div>
+            <div class="lc-col lc-col-valor">V.Un</div>
+            <div class="lc-col lc-col-total">V.Total</div>
+            <div class="lc-col lc-col-excluir">X</div>
+        </div>
+
+        <!-- Corpo da tabela -->
+        <div class="lc-tabela-wrapper">
+            <table class="lc-tabela-itens">
+                <tbody id="lista-itens-body">
+                    <!-- Linhas criadas dinamicamente via listcompras.js -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Botões principais -->
+        <div class="lc-buttons-section">
+            <button type="button" id="btn-adicionar-item" class="lc-button lc-button-primary">
+                <span class="lc-add-label">Adicionar Item</span>
+                <span id="lc-contador-itens" class="lc-item-counter">0</span>
+            </button>
+            <div class="lc-buttons-bottom">
+                <button type="button" id="btn-salvar-lista" class="lc-button lc-button-secondary">
+                    Salvar
+                </button>
+                <button type="button" id="btn-voltar-inicio" class="lc-button lc-button-secondary">
+                    Voltar ao Início
+                </button>
+            </div>
+        </div>
+
+        <!-- Tarja de Valor Total -->
+        <div class="lc-total-bar">
+            <span class="lc-total-label">Valor Total</span>
+            <span id="lc-total-valor" class="lc-total-value">R$ 0,00</span>
+        </div>
+
+        <!-- Rodapé -->
+        <div class="lc-footer">
+            <p>App Criado p Nei o Bom em 20/02/2024.</p>
+        </div>
+    </div>
+</div>
+
+

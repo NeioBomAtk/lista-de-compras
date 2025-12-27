@@ -1,0 +1,113 @@
+.toolbar{
+    height: 80px;
+}
+
+.tab-link{
+    display: flex;
+    justify-content: center;
+    flex-flow: column wrap;
+}
+
+.toolbar-inner .link{    
+    flex:1;
+    height: 80px;  
+    line-height: 25px; 
+	font-weight:bold;    
+}
+
+.toolbar-inner .link:not(.active){
+    color:gray;
+	font-weight:normal;
+}
+
+.toolbar-inner > .link i{
+    font-size: 28px;
+}
+
+/* Garantir que diálogos do Framework7 apareçam acima de todos os elementos */
+.dialog-backdrop,
+.dialog-backdrop-in,
+.modal-backdrop,
+.modal-backdrop-in {
+    z-index: 99999999 !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.dialog,
+.dialog-in,
+.modal,
+.modal-in {
+    z-index: 999999999 !important;
+    position: fixed !important;
+    pointer-events: auto !important;
+}
+
+.dialog {
+    pointer-events: auto !important;
+    position: fixed !important;
+}
+
+.dialog-inner {
+    z-index: 999999999 !important;
+    position: relative !important;
+    pointer-events: auto !important;
+}
+
+.dialog-title,
+.dialog-text,
+.dialog-buttons {
+    position: relative !important;
+    z-index: 999999999 !important;
+    pointer-events: auto !important;
+}
+
+.dialog-button {
+    position: relative !important;
+    z-index: 9999999999 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+/* Ajustes específicos para telas de celular */
+@media (max-width: 480px) {
+    .dialog-backdrop,
+    .dialog-backdrop-in,
+    .modal-backdrop,
+    .modal-backdrop-in {
+        z-index: 99999999 !important;
+    }
+    
+    .dialog,
+    .dialog-in,
+    .modal,
+    .modal-in {
+        z-index: 999999999 !important;
+        width: 90% !important;
+        max-width: 320px !important;
+        margin: 0 auto !important;
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        -webkit-transform: translate(-50%, -50%) !important;
+        pointer-events: auto !important;
+    }
+    
+    .dialog-inner {
+        z-index: 999999999 !important;
+        pointer-events: auto !important;
+    }
+    
+    .dialog-button {
+        z-index: 9999999999 !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+        touch-action: manipulation !important;
+    }
+}

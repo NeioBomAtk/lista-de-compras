@@ -1,0 +1,431 @@
+/* Importar fontes */
+@import url('https://fonts.googleapis.com/css2?family=Gabriola&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+
+/* Variáveis de cores */
+:root {
+    --verde-escuro: #0d3b0d;
+    --verde-claro: #a5d6a7;
+    --amarelo: #ffeb3b;
+    --branco: #ffffff;
+    --preto: #000000;
+}
+
+/* Reset e configurações gerais - apenas para página cotfinal */
+.page[data-name="cotfinal"] * {
+    box-sizing: border-box;
+}
+
+.page[data-name="cotfinal"] {
+    font-family: 'Gabriola', cursive;
+    position: relative;
+    z-index: 1;
+    background-color: transparent;
+    --cotfinal-max-width: 420px;
+}
+
+/* Container principal */
+.page[data-name="cotfinal"] .cotfinal-container {
+    min-height: 100vh;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 8px 12px;
+    padding-bottom: 110px;
+    background-image: url('../img/imagendapg4.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Overlay para melhorar legibilidade */
+.page[data-name="cotfinal"] .cotfinal-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.25);
+    z-index: 0;
+}
+
+.page[data-name="cotfinal"] .cotfinal-container > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Seção superior compacta */
+.page[data-name="cotfinal"] .top-section {
+    width: 100%;
+    max-width: var(--cotfinal-max-width);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto 14px;
+}
+
+/* Header Section */
+.page[data-name="cotfinal"] .header-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+.page[data-name="cotfinal"] .logo-image {
+    width: clamp(65px, 18vw, 110px);
+    height: auto;
+    object-fit: contain;
+}
+
+/* Title Section */
+.page[data-name="cotfinal"] .title-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex: 1 1 auto;
+}
+
+/* Tarja única dos títulos */
+.page[data-name="cotfinal"] .title-banner {
+    width: 100%;
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--branco);
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.page[data-name="cotfinal"] .main-title {
+    font-size: clamp(22px, 5vw, 28px);
+    font-weight: bold;
+    font-style: italic;
+    color: var(--branco);
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.page[data-name="cotfinal"] .subtitle {
+    font-size: clamp(17px, 4vw, 22px);
+    font-weight: bold;
+    font-style: italic;
+    color: var(--branco);
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Cards Section */
+.page[data-name="cotfinal"] .cards-section {
+    width: 100%;
+    max-width: var(--cotfinal-max-width);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 auto 15px;
+}
+
+/* Supermarket Card */
+.page[data-name="cotfinal"] .supermarket-card {
+    background-color: rgba(165, 214, 167, 0.55); /* Verde claro menos transparente */
+    border: 2px solid var(--branco);
+    border-radius: 15px;
+    padding: 10px 12px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    width: 100%;
+}
+
+.page[data-name="cotfinal"] .supermarket-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.page[data-name="cotfinal"] .supermarket-card:active {
+    transform: translateY(-2px);
+}
+
+/* Card com Melhor Preço - mantém fundo translúcido também */
+.page[data-name="cotfinal"] .card-best-price {
+    background-color: rgba(165, 214, 167, 0.55); /* Verde claro menos transparente */
+    border-color: var(--branco);
+}
+
+/* Badge Melhor Preço */
+.page[data-name="cotfinal"] .best-price-badge {
+    position: absolute;
+    top: -10px;
+    right: 15px;
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    font-style: italic;
+    border: 2px solid var(--branco);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Card Header */
+.page[data-name="cotfinal"] .card-header {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.page[data-name="cotfinal"] .card-title {
+    font-family: 'Lobster', cursive;
+    font-size: 22px;
+    font-weight: normal;
+    font-style: normal;
+    color: var(--preto);
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5); /* Sombra branca sutil para destaque */
+}
+
+/* Card Content */
+.page[data-name="cotfinal"] .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.page[data-name="cotfinal"] .price-info,
+.page[data-name="cotfinal"] .items-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 2px solid var(--branco);
+    background-color: var(--verde-escuro); /* Verde escuro como nas tarjas */
+}
+
+.page[data-name="cotfinal"] .price-label,
+.page[data-name="cotfinal"] .items-label {
+    font-size: 17px;
+    font-weight: bold;
+    font-style: italic;
+    color: var(--branco);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.page[data-name="cotfinal"] .price-value,
+.page[data-name="cotfinal"] .items-value {
+    font-size: 19px;
+    font-weight: bold;
+    font-style: italic;
+    color: var(--branco);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Button Section */
+.page[data-name="cotfinal"] .button-section {
+    width: 100%;
+    max-width: var(--cotfinal-max-width);
+    display: flex;
+    justify-content: center;
+    margin: 6px auto 20px;
+}
+
+.page[data-name="cotfinal"] .btn-voltar-inicio {
+    width: 100%;
+    padding: 14px 20px;
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    border: 3px solid var(--branco);
+    border-radius: 18px;
+    font-size: 22px;
+    font-family: 'Gabriola', cursive;
+    font-weight: bold;
+    font-style: italic;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.page[data-name="cotfinal"] .btn-voltar-inicio:hover {
+    background-color: #0a2f0a;
+    transform: scale(1.02);
+}
+
+.page[data-name="cotfinal"] .btn-voltar-inicio:active {
+    transform: scale(0.98);
+}
+
+/* Footer */
+.page[data-name="cotfinal"] .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: var(--verde-escuro);
+    color: var(--branco);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 14px;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 10;
+}
+
+.page[data-name="cotfinal"] .footer p {
+    margin: 0;
+    font-family: 'Gabriola', cursive;
+    font-style: italic;
+}
+
+/* Responsividade para celular */
+@media (max-width: 480px) {
+    .page[data-name="cotfinal"] {
+        --cotfinal-max-width: 330px;
+    }
+
+    .page[data-name="cotfinal"] .cotfinal-container {
+        padding: 8px 10px;
+        padding-bottom: 120px;
+        min-height: 100vh;
+        height: auto;
+    }
+
+    .page[data-name="cotfinal"] .top-section {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 8px;
+    }
+
+    .page[data-name="cotfinal"] .logo-image {
+        width: 70px;
+    }
+
+    .page[data-name="cotfinal"] .title-section {
+        width: 100%;
+        max-width: var(--cotfinal-max-width);
+    }
+
+    .page[data-name="cotfinal"] .title-banner {
+        padding: 6px 10px;
+        border-radius: 8px;
+        gap: 2px;
+    }
+
+    .page[data-name="cotfinal"] .main-title {
+        font-size: 18px;
+    }
+
+    .page[data-name="cotfinal"] .subtitle {
+        font-size: 14px;
+    }
+
+    .page[data-name="cotfinal"] .cards-section {
+        gap: 6px;
+        margin-bottom: 6px;
+        width: 100%;
+    }
+
+    .page[data-name="cotfinal"] .supermarket-card {
+        padding: 8px 10px;
+        border-radius: 10px;
+    }
+
+    .page[data-name="cotfinal"] .best-price-badge {
+        font-size: 11px;
+        padding: 3px 8px;
+        top: -8px;
+        right: 10px;
+    }
+
+    .page[data-name="cotfinal"] .card-title {
+        font-size: 19px;
+    }
+
+    .page[data-name="cotfinal"] .card-header {
+        margin-bottom: 8px;
+    }
+
+    .page[data-name="cotfinal"] .card-content {
+        gap: 6px;
+    }
+
+    .page[data-name="cotfinal"] .price-info,
+    .page[data-name="cotfinal"] .items-info {
+        padding: 5px 8px;
+    }
+
+    .page[data-name="cotfinal"] .price-label,
+    .page[data-name="cotfinal"] .items-label {
+        font-size: 16px;
+    }
+
+    .page[data-name="cotfinal"] .price-value,
+    .page[data-name="cotfinal"] .items-value {
+        font-size: 18px;
+    }
+
+    .page[data-name="cotfinal"] .button-section {
+        margin-bottom: 12px;
+        margin-top: 6px;
+        width: 100%;
+    }
+
+    .page[data-name="cotfinal"] .btn-voltar-inicio {
+        font-size: 17px;
+        padding: 8px 14px;
+        border-radius: 12px;
+        border-width: 2px;
+    }
+
+    .page[data-name="cotfinal"] .footer {
+        font-size: 10px;
+        padding: 6px 5px;
+    }
+}
+
+/* Responsividade para tablet */
+@media (min-width: 481px) and (max-width: 1024px) {
+    .page[data-name="cotfinal"] {
+        --cotfinal-max-width: 420px;
+    }
+
+    .page[data-name="cotfinal"] .cotfinal-container {
+        padding: 15px 15px;
+        padding-bottom: 120px;
+        min-height: 100vh;
+        height: auto;
+    }
+
+    .page[data-name="cotfinal"] .logo-image {
+        width: clamp(80px, 10vw, 120px);
+    }
+
+    .page[data-name="cotfinal"] .cards-section {
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .page[data-name="cotfinal"] .button-section {
+        margin-bottom: 18px;
+    }
+}
+
